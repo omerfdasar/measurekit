@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ============================ Coordinates ============================ -->
+    <!-- groupId follows the GitHub Packages convention io.github.<username>   -->
+    <groupId>io.github.omerfdasar</groupId>
+    <artifactId>measurekit</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <!-- ============================== Metadata ============================= -->
+    <name>MeasureKit</name>
+    <description>A lightweight Java library for unit conversion (length, mass,
+        temperature) and common statistics / math utilities.</description>
+    <url>https://github.com/omerfdasar/measurekit</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>omerfdasar</id>
+            <name>Omer Dasar</name>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/omerfdasar/measurekit.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/omerfdasar/measurekit.git</developerConnection>
+        <url>https://github.com/omerfdasar/measurekit</url>
+    </scm>
+
+    <!-- ============================ Properties ============================= -->
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <junit.version>5.10.2</junit.version>
+    </properties>
+
+    <!-- =========================== Dependencies =========================== -->
+    <dependencies>
+        <!-- JUnit 5 for unit testing (test scope only, not shipped in the JAR) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- ===================== Where the artifact is published ============== -->
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub omerfdasar Apache Maven Packages</name>
+            <url>https://maven.pkg.github.com/omerfdasar/measurekit</url>
+        </repository>
+    </distributionManagement>
+
+    <!-- ============================== Build =============================== -->
+    <build>
+        <plugins>
+            <!-- Compile the source to Java 17 bytecode -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+
+            <!-- Run the JUnit 5 tests -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+
+            <!-- Package the compiled classes into a JAR and add a manifest with -->
+            <!-- a Main-Class entry so the JAR is also runnable as a demo.       -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>io.github.omerfdasar.measurekit.Main</mainClass>
+                        </manifest>
+                        <manifestEntries>
+                            <Implementation-Title>${project.name}</Implementation-Title>
+                            <Implementation-Version>${project.version}</Implementation-Version>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+
+            <!-- Attach a -sources.jar so consumers can read the source -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Attach a -javadoc.jar generated from the Javadoc comments -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.6.3</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
